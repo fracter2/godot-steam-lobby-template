@@ -3,10 +3,20 @@
 [ext_resource type="Theme" uid="uid://dtrm3c3qvpckr" path="res://content/base/ui/theme.tres" id="1_bpv5m"]
 [ext_resource type="PackedScene" uid="uid://dgjg26vena25e" path="res://src/ui/join_host_buttons/ip_input_panel.tscn" id="1_filv0"]
 [ext_resource type="PackedScene" uid="uid://cppjt0x2jr370" path="res://src/ui/menus/user_name_panel.tscn" id="1_py07v"]
+[ext_resource type="Script" uid="uid://c5ikr5j4311h5" path="res://src/ui/common/buttons/toggle_visibility_btn.gd" id="2_40j4j"]
 [ext_resource type="Script" uid="uid://dvlkl8l8c5dsp" path="res://src/ui/join_host_buttons/btn_join_enet.gd" id="3_782d4"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_1wqjs"]
 font_size = 24
+
+[sub_resource type="InputEventAction" id="InputEventAction_40j4j"]
+action = &"ui_close_dialog"
+
+[sub_resource type="InputEventAction" id="InputEventAction_vcy0i"]
+action = &"ui_cancel"
+
+[sub_resource type="Shortcut" id="Shortcut_bpv5m"]
+events = [SubResource("InputEventAction_40j4j"), SubResource("InputEventAction_vcy0i")]
 
 [node name="JoinOnlineMenu" type="PanelContainer" unique_id=462532513]
 anchors_preset = 8
@@ -38,11 +48,14 @@ text = "JOIN ONLINE"
 label_settings = SubResource("LabelSettings_1wqjs")
 horizontal_alignment = 1
 
-[node name="Button" type="Button" parent="MarginContainer/VBoxContainer/Join Online" unique_id=1825673561]
+[node name="BackBtn" type="Button" parent="MarginContainer/VBoxContainer/Join Online" unique_id=1825673561 node_paths=PackedStringArray("target")]
 layout_mode = 1
 offset_right = 45.0
 offset_bottom = 34.0
+shortcut = SubResource("Shortcut_bpv5m")
 text = "BACK"
+script = ExtResource("2_40j4j")
+target = NodePath("../../../..")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=432238391]
 layout_mode = 2
@@ -70,7 +83,7 @@ layout_mode = 2
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 4
-text = "Join Game"
+text = "JOIN GAME"
 script = ExtResource("3_782d4")
 ip_textbox = NodePath("../IPPanel/MarginContainer/VBoxContainer/IPBox/IPInput")
 port_textbox = NodePath("../IPPanel/MarginContainer/VBoxContainer/PortBox/PortInput")
