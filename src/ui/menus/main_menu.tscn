@@ -12,13 +12,13 @@
 [ext_resource type="Script" uid="uid://vv32jnu32d2q" path="res://src/ui/debug/steam_info_labels.gd" id="7_l2tv4"]
 [ext_resource type="PackedScene" uid="uid://cdiyi5xiwls43" path="res://src/ui/menus/join_online_menu.tscn" id="9_l3u6v"]
 
+[sub_resource type="LabelSettings" id="LabelSettings_r8t3m"]
+font_size = 40
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_r5i4l"]
 bg_color = Color(0.096811466, 0.09681145, 0.09681145, 0)
 
 [sub_resource type="Theme" id="Theme_howgk"]
-
-[sub_resource type="LabelSettings" id="LabelSettings_r8t3m"]
-font_size = 40
 
 [node name="Main" type="Node2D" unique_id=1188752306]
 script = ExtResource("1_csvuu")
@@ -45,6 +45,17 @@ offset_bottom = 23.0
 text = "SteamStatus"
 metadata/_edit_use_anchors_ = true
 
+[node name="Title" type="Label" parent="UI" unique_id=266529473]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -295.5
+offset_right = 295.5
+offset_bottom = 55.0
+grow_horizontal = 2
+text = "Fracter's Multiplayer Template"
+label_settings = SubResource("LabelSettings_r8t3m")
+
 [node name="MainMenuButtons" type="PanelContainer" parent="UI" unique_id=838311461]
 anchors_preset = 4
 anchor_top = 0.5
@@ -66,11 +77,6 @@ theme_override_constants/margin_bottom = 16
 layout_mode = 2
 theme = SubResource("Theme_howgk")
 theme_override_constants/separation = 32
-
-[node name="Label" type="Label" parent="UI/MainMenuButtons/MarginContainer/VBoxContainer" unique_id=266529473]
-layout_mode = 2
-text = "Fracter's Multiplayer Template"
-label_settings = SubResource("LabelSettings_r8t3m")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="UI/MainMenuButtons/MarginContainer/VBoxContainer" unique_id=1592220831]
 layout_mode = 2
