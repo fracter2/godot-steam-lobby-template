@@ -156,8 +156,9 @@ func sync_username(username: StringName) -> void:								# TODO STANDARDIZE A WA
 # ---- INTERNAL ----
 #
 
+# TODO DELEGATE to more detailed funcs
 func _check_launch_commands() -> void:
-	##																			# TODO DELEGATE TO IT'S OWN FUNC
+	# Check ENET connect arg
 	if LaunchArgs.has_command("-init-enet-lobby"):
 		var args: PackedStringArray = LaunchArgs.get_values("-init-enet-lobby")
 		Log.pprint("Attempting to join or host an enet-lobby.")
@@ -165,7 +166,7 @@ func _check_launch_commands() -> void:
 			Log.pprint("arg: %s" % a)
 
 		if args.size() < 4:
-			push_error("-init-enet-lobby aborted due to missing values. It should be -init-enet-lobby=ishost=ip=port=username.
+			push_error("Lobby launch command: -init-enet-lobby aborted due to missing values. It should be -init-enet-lobby=ishost=ip=port=username.
 						ishost can be either true/false. The ip can be anything (it's ignored) for hosts")
 			return
 
@@ -178,13 +179,14 @@ func _check_launch_commands() -> void:
 		if not (args[2].is_valid_int() and IPPort.is_valid_port(args[2].to_int())):
 			push_error("Lobby launch command: -init-enet-lobby failed due to invalid IP port")
 		var port: IPPort = IPPort.try_create_as_recommended(args[2].to_int())
+
 		var username: String = args[3]
 
 		var lobby: EnetMultiplayerLobby = EnetMultiplayerLobby.new(ishost, ip, port, username)
 		if not initiate_lobby(lobby):
-			Log.pprint("-init-enet-lobby attempt got aborted (figure out why yourself. bad args?)")
+			push_error("Lobby launch command: -init-enet-lobby attempt got aborted (figure out why yourself. bad args?)")
 
-	## Check for steam connect arg												# TODO DELEGATE TO IT'S OWN FUNC
+	# Check for steam connect arg
 	if LaunchArgs.has_command("+connect_lobby"):
 		var lobby_id_str: String = LaunchArgs.get_values("+connect_lobby")[0]	# Should only have one value anyway
 		if not lobby_id_str.is_valid_int():
@@ -201,7 +203,7 @@ func _check_launch_commands() -> void:
 		Log.pprint("Attempting to join lobby right on start. Lobby id: " + lobby_id_str)
 		var lobby: SteamMultiplayerLobby = SteamMultiplayerLobby.new(int(lobby_id_str), false)
 		if not initiate_lobby(lobby):
-			Log.pprint("Attempt to join lobby got cancelled (figure out why yourself)")
+			push_error("Attempt to join lobby got cancelled (figure out why yourself)")
 
 
 # NOTE Only meant to be called by leave_lobby()
