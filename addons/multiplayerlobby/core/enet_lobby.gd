@@ -4,8 +4,8 @@ extends MultiplayerLobby
 var username: String = "DefaultName"
 
 var init_as_host:bool
-var init_ip: String
-var init_port: int
+var init_ip: IPAddress
+var init_port: IPPort
 var max_clients: int = 1000	# NOTE limited by ENetMultiplayerPeer.create_server
 
 var backend: EnetLobbyBackend = null
@@ -14,7 +14,8 @@ var backend: EnetLobbyBackend = null
 # ---- PROCEDURE ----
 #
 
-func _init(is_host: bool = false, ip: String = "127.0.0.1", port: int = 8080, username_: String = "DefaultName") -> void:
+# TODO Replace params with type-safe types (except is_host) to guarante valid
+func _init(is_host: bool = false, ip: IPAddress = null, port: IPPort = null, username_: String = "DefaultName") -> void:
 	init_as_host = is_host
 	username = username_
 	init_ip = ip
@@ -44,8 +45,6 @@ func is_lobby_owner() -> bool:
 
 
 func initiate_connection() -> bool:
-	# TODO Validate port and ip
-
 	_create_multiplayer_peer()
 	backend = EnetLobbyBackend.new(self)
 	Lobby.add_child(backend)
@@ -61,7 +60,7 @@ func initiate_connection() -> bool:
 #
 
 func _initiate_as_host() -> bool:
-	var error: Error = (multiplayer_peer as ENetMultiplayerPeer).create_server(init_port, max_clients)
+	var error: Error = (multiplayer_peer as ENetMultiplayerPeer).create_server(init_port.value, max_clients)
 	if error != Error.OK:
 		push_warning("error while trying to EnetMultiplayerPeer.create_client(), error: " + str(error))
 		return false
@@ -72,7 +71,7 @@ func _initiate_as_host() -> bool:
 
 
 func _initiate_as_client() -> bool:
-	var error: Error = (multiplayer_peer as ENetMultiplayerPeer).create_client(init_ip, init_port)
+	var error: Error = (multiplayer_peer as ENetMultiplayerPeer).create_client(init_ip.value, init_port.value)
 	if error != Error.OK:
 		push_warning("error while trying to EnetMultiplayerPeer.create_client(), error: " + str(error))
 		return false

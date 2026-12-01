@@ -170,8 +170,14 @@ func _check_launch_commands() -> void:
 			return
 
 		var ishost: bool = true if (args[0] == "true" or args[0] == "host") else false
-		var ip: String = args[1]
-		var port: int = args[2].to_int()
+
+		if not IPAddress.is_valid_address(args[1]):
+			push_error("Lobby launch command: -init-enet-lobby failed due to invalid IP address")
+		var ip: IPAddress = IPAddress.try_create(args[1])
+
+		if not (args[2].is_valid_int() and IPPort.is_valid_port(args[2].to_int())):
+			push_error("Lobby launch command: -init-enet-lobby failed due to invalid IP port")
+		var port: IPPort = IPPort.try_create_as_recommended(args[2].to_int())
 		var username: String = args[3]
 
 		var lobby: EnetMultiplayerLobby = EnetMultiplayerLobby.new(ishost, ip, port, username)

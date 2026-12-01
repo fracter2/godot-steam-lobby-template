@@ -7,7 +7,7 @@ func _ready() -> void:
 
 
 func _on_button_down() -> void:
-	if Lobby.initiate_lobby(EnetMultiplayerLobby.new(true, "", 8080, "IAmHost")):
+	if Lobby.initiate_lobby(EnetMultiplayerLobby.new(true, IPAddress.new(), IPPort.new(), "IAmHost")):
 		Log.pprint("Successfully initiated EnetMultiplayerLobby")
 	else:
 		Log.pprint("Failed to initiate EnetMultiplayerLobby")
