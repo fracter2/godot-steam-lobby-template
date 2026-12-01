@@ -11,6 +11,13 @@ bg_color = Color(0.20827892, 0.20827892, 0.2082789, 0.5764706)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_guhsp"]
 bg_color = Color(0.20827892, 0.20827892, 0.2082789, 0.5764706)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qxckc"]
+bg_color = Color(0.18717611, 0.18717617, 0.18717602, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
 [resource]
 DefaultButton/base_type = &"Button"
 MainMenuButton/base_type = &"Button"
@@ -19,3 +26,8 @@ MainMenuButton/styles/hover = SubResource("StyleBoxFlat_uoel6")
 MainMenuButton/styles/hover_pressed = SubResource("StyleBoxFlat_ke14m")
 MainMenuButton/styles/normal = SubResource("StyleBoxEmpty_guhsp")
 MainMenuButton/styles/pressed = SubResource("StyleBoxFlat_guhsp")
+MarginContainer/constants/margin_bottom = 6
+MarginContainer/constants/margin_left = 6
+MarginContainer/constants/margin_right = 6
+MarginContainer/constants/margin_top = 6
+PanelContainer/styles/panel = SubResource("StyleBoxFlat_qxckc")
