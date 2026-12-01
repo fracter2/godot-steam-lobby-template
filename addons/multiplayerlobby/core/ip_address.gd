@@ -1,7 +1,7 @@
 class_name IPAddress
 extends Resource
 
-const DEFAULT: String = "0.0.0.0"
+const DEFAULT: String = LOOPBACK
 const LOOPBACK: String = "127.0.0.1"
 
 @export var value: String = DEFAULT:
