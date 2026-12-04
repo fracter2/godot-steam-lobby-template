@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://dgjg26vena25e" path="res://src/ui/join_host_buttons/ip_input_panel.tscn" id="6_yycut"]
 [ext_resource type="Script" uid="uid://vv32jnu32d2q" path="res://src/ui/debug/steam_info_labels.gd" id="7_l2tv4"]
 [ext_resource type="PackedScene" uid="uid://cdiyi5xiwls43" path="res://src/ui/menus/join_online_menu.tscn" id="9_l3u6v"]
+[ext_resource type="Script" uid="uid://dex73t6e26i55" path="res://src/ui/common/exclusive_visibility_controller.gd" id="10_hcfgv"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_r8t3m"]
 font_size = 40
@@ -53,143 +54,6 @@ offset_bottom = 55.0
 grow_horizontal = 2
 text = "Fracter's Multiplayer Template"
 label_settings = SubResource("LabelSettings_r8t3m")
-
-[node name="MainMenuButtons" type="PanelContainer" parent="UI" unique_id=838311461]
-anchors_preset = 4
-anchor_top = 0.5
-anchor_bottom = 0.5
-offset_top = -120.0
-offset_right = 533.0
-offset_bottom = 120.0
-grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_r5i4l")
-
-[node name="MarginContainer" type="MarginContainer" parent="UI/MainMenuButtons" unique_id=580661086]
-layout_mode = 2
-theme_override_constants/margin_left = 32
-theme_override_constants/margin_top = 16
-theme_override_constants/margin_right = 32
-theme_override_constants/margin_bottom = 16
-
-[node name="Columns" type="HBoxContainer" parent="UI/MainMenuButtons/MarginContainer" unique_id=1592220831]
-layout_mode = 2
-size_flags_vertical = 4
-theme_override_constants/separation = 32
-
-[node name="MainButtons" type="VBoxContainer" parent="UI/MainMenuButtons/MarginContainer/Columns" unique_id=339275042]
-layout_mode = 2
-size_flags_horizontal = 0
-theme_override_constants/separation = 8
-alignment = 1
-
-[node name="ContinueBtn" type="Button" parent="UI/MainMenuButtons/MarginContainer/Columns/MainButtons" unique_id=1784854098]
-unique_name_in_owner = true
-visible = false
-layout_mode = 2
-theme = ExtResource("2_l3u6v")
-theme_type_variation = &"MainMenuButton"
-text = "CONTINUE"
-alignment = 0
-
-[node name="PlayBtn" type="Button" parent="UI/MainMenuButtons/MarginContainer/Columns/MainButtons" unique_id=1004298036]
-unique_name_in_owner = true
-layout_mode = 2
-theme = ExtResource("2_l3u6v")
-theme_type_variation = &"MainMenuButton"
-text = "PLAY"
-alignment = 0
-
-[node name="ModsBtn" type="Button" parent="UI/MainMenuButtons/MarginContainer/Columns/MainButtons" unique_id=1445195778]
-unique_name_in_owner = true
-visible = false
-layout_mode = 2
-theme = ExtResource("2_l3u6v")
-theme_type_variation = &"MainMenuButton"
-text = "MODS"
-alignment = 0
-
-[node name="SettingsBtn" type="Button" parent="UI/MainMenuButtons/MarginContainer/Columns/MainButtons" unique_id=930302477]
-unique_name_in_owner = true
-layout_mode = 2
-theme = ExtResource("2_l3u6v")
-theme_type_variation = &"MainMenuButton"
-text = "SETTINGS"
-alignment = 0
-
-[node name="ExtrasBtn" type="Button" parent="UI/MainMenuButtons/MarginContainer/Columns/MainButtons" unique_id=280892744]
-unique_name_in_owner = true
-layout_mode = 2
-theme = ExtResource("2_l3u6v")
-theme_type_variation = &"MainMenuButton"
-text = "EXTRAS
-"
-alignment = 0
-
-[node name="ExitBtn" type="Button" parent="UI/MainMenuButtons/MarginContainer/Columns/MainButtons" unique_id=1733903997]
-unique_name_in_owner = true
-layout_mode = 2
-theme = ExtResource("2_l3u6v")
-theme_type_variation = &"MainMenuButton"
-text = "EXIT"
-alignment = 0
-
-[node name="PlayMenu" type="VBoxContainer" parent="UI/MainMenuButtons/MarginContainer/Columns" unique_id=918456710]
-visible = false
-layout_mode = 2
-theme_override_constants/separation = 4
-
-[node name="NewGameBtn" type="Button" parent="UI/MainMenuButtons/MarginContainer/Columns/PlayMenu" unique_id=593722772]
-unique_name_in_owner = true
-layout_mode = 2
-theme = ExtResource("2_l3u6v")
-theme_type_variation = &"MainMenuButton"
-text = "NEW GAME"
-alignment = 0
-
-[node name="LoadSaveBtn" type="Button" parent="UI/MainMenuButtons/MarginContainer/Columns/PlayMenu" unique_id=176550720]
-unique_name_in_owner = true
-visible = false
-layout_mode = 2
-theme = ExtResource("2_l3u6v")
-theme_type_variation = &"MainMenuButton"
-text = "Load Save"
-alignment = 0
-
-[node name="JoinOnlineBtn" type="Button" parent="UI/MainMenuButtons/MarginContainer/Columns/PlayMenu" unique_id=2106214306]
-unique_name_in_owner = true
-layout_mode = 2
-theme = ExtResource("2_l3u6v")
-theme_type_variation = &"MainMenuButton"
-text = "JOIN ONLINE"
-alignment = 0
-
-[node name="CenterMenus" type="TabContainer" parent="UI" unique_id=1438662707]
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -4.0
-offset_top = -20.0
-offset_right = -4.0
-offset_bottom = -20.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/side_margin = 0
-theme_override_constants/icon_separation = 0
-current_tab = 0
-tabs_visible = false
-deselect_enabled = true
-tab_0/hidden = true
-
-[node name="Hidden" type="Control" parent="UI/CenterMenus" unique_id=639446837]
-layout_mode = 2
-metadata/_tab_index = 0
-
-[node name="JoinOnlineMenu" parent="UI/CenterMenus" unique_id=462532513 instance=ExtResource("9_l3u6v")]
-visible = false
-layout_mode = 2
-metadata/_tab_index = 1
 
 [node name="Old stuff" type="Control" parent="UI" unique_id=1446273231]
 layout_mode = 3
@@ -391,8 +255,150 @@ text = "(Max Player Count Select)"
 layout_mode = 2
 text = "(Enet Username)"
 
-[connection signal="pressed" from="UI/MainMenuButtons/MarginContainer/Columns/MainButtons/PlayBtn" to="UI/MainMenuButtons/MarginContainer/Columns/PlayMenu" method="show"]
-[connection signal="pressed" from="UI/MainMenuButtons/MarginContainer/Columns/PlayMenu/JoinOnlineBtn" to="UI/MainMenuButtons/MarginContainer/Columns/PlayMenu" method="hide"]
-[connection signal="pressed" from="UI/MainMenuButtons/MarginContainer/Columns/PlayMenu/JoinOnlineBtn" to="UI/CenterMenus/JoinOnlineMenu" method="show"]
+[node name="Hidden" type="Control" parent="UI" unique_id=639446837]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 572.0
+offset_top = 304.0
+offset_right = 572.0
+offset_bottom = 304.0
+
+[node name="ExclusiveVisibilityController" type="Control" parent="UI" unique_id=1098431264]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("10_hcfgv")
+hide_behaviour = 3
+
+[node name="MainMenuButtons" type="PanelContainer" parent="UI/ExclusiveVisibilityController" unique_id=838311461]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = 184.0
+offset_right = 533.0
+offset_bottom = 424.0
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_r5i4l")
+
+[node name="MarginContainer" type="MarginContainer" parent="UI/ExclusiveVisibilityController/MainMenuButtons" unique_id=580661086]
+layout_mode = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 16
+
+[node name="Columns" type="HBoxContainer" parent="UI/ExclusiveVisibilityController/MainMenuButtons/MarginContainer" unique_id=1592220831]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 32
+
+[node name="MainButtons" type="VBoxContainer" parent="UI/ExclusiveVisibilityController/MainMenuButtons/MarginContainer/Columns" unique_id=339275042]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="ContinueBtn" type="Button" parent="UI/ExclusiveVisibilityController/MainMenuButtons/MarginContainer/Columns/MainButtons" unique_id=1784854098]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme = ExtResource("2_l3u6v")
+theme_type_variation = &"MainMenuButton"
+text = "CONTINUE"
+alignment = 0
+
+[node name="PlayBtn" type="Button" parent="UI/ExclusiveVisibilityController/MainMenuButtons/MarginContainer/Columns/MainButtons" unique_id=1004298036]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("2_l3u6v")
+theme_type_variation = &"MainMenuButton"
+text = "PLAY"
+alignment = 0
+
+[node name="ModsBtn" type="Button" parent="UI/ExclusiveVisibilityController/MainMenuButtons/MarginContainer/Columns/MainButtons" unique_id=1445195778]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme = ExtResource("2_l3u6v")
+theme_type_variation = &"MainMenuButton"
+text = "MODS"
+alignment = 0
+
+[node name="SettingsBtn" type="Button" parent="UI/ExclusiveVisibilityController/MainMenuButtons/MarginContainer/Columns/MainButtons" unique_id=930302477]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("2_l3u6v")
+theme_type_variation = &"MainMenuButton"
+text = "SETTINGS"
+alignment = 0
+
+[node name="ExtrasBtn" type="Button" parent="UI/ExclusiveVisibilityController/MainMenuButtons/MarginContainer/Columns/MainButtons" unique_id=280892744]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("2_l3u6v")
+theme_type_variation = &"MainMenuButton"
+text = "EXTRAS
+"
+alignment = 0
+
+[node name="ExitBtn" type="Button" parent="UI/ExclusiveVisibilityController/MainMenuButtons/MarginContainer/Columns/MainButtons" unique_id=1733903997]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("2_l3u6v")
+theme_type_variation = &"MainMenuButton"
+text = "EXIT"
+alignment = 0
+
+[node name="PlayMenu" type="VBoxContainer" parent="UI/ExclusiveVisibilityController/MainMenuButtons/MarginContainer/Columns" unique_id=918456710]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="NewGameBtn" type="Button" parent="UI/ExclusiveVisibilityController/MainMenuButtons/MarginContainer/Columns/PlayMenu" unique_id=593722772]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("2_l3u6v")
+theme_type_variation = &"MainMenuButton"
+text = "NEW GAME"
+alignment = 0
+
+[node name="LoadSaveBtn" type="Button" parent="UI/ExclusiveVisibilityController/MainMenuButtons/MarginContainer/Columns/PlayMenu" unique_id=176550720]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme = ExtResource("2_l3u6v")
+theme_type_variation = &"MainMenuButton"
+text = "Load Save"
+alignment = 0
+
+[node name="JoinOnlineBtn" type="Button" parent="UI/ExclusiveVisibilityController/MainMenuButtons/MarginContainer/Columns/PlayMenu" unique_id=2106214306]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("2_l3u6v")
+theme_type_variation = &"MainMenuButton"
+text = "JOIN ONLINE"
+alignment = 0
+
+[node name="JoinOnlineMenu" parent="UI/ExclusiveVisibilityController" unique_id=462532513 instance=ExtResource("9_l3u6v")]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 318.0
+offset_top = 177.5
+offset_right = 786.0
+offset_bottom = 390.5
+
+[connection signal="pressed" from="UI/ExclusiveVisibilityController/MainMenuButtons/MarginContainer/Columns/MainButtons/PlayBtn" to="UI/ExclusiveVisibilityController/MainMenuButtons/MarginContainer/Columns/PlayMenu" method="show"]
+[connection signal="pressed" from="UI/ExclusiveVisibilityController/MainMenuButtons/MarginContainer/Columns/PlayMenu/JoinOnlineBtn" to="UI/ExclusiveVisibilityController/MainMenuButtons/MarginContainer/Columns/PlayMenu" method="hide"]
+[connection signal="pressed" from="UI/ExclusiveVisibilityController/MainMenuButtons/MarginContainer/Columns/PlayMenu/JoinOnlineBtn" to="UI/ExclusiveVisibilityController/JoinOnlineMenu" method="show"]
 
 [editable path="UI/Old stuff/ConnectMenu/IPPanel"]
