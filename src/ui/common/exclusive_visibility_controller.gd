@@ -16,8 +16,6 @@ func _enter_tree() -> void:
 	child_entered_tree.connect(_connect_signals)
 	child_exiting_tree.connect(_disconnect_signals)
 
-#func _physics_process(_delta: float) -> void:
-#	if Engine.is_editor_hint():
 
 func _connect_signals(node: Node) -> void:
 	if is_ancestor_of(node) and node is CanvasItem:
