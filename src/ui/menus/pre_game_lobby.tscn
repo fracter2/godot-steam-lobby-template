@@ -1,0 +1,107 @@
+[gd_scene format=3 uid="uid://dqma5v7k83rc2"]
+
+[ext_resource type="Theme" uid="uid://dtrm3c3qvpckr" path="res://content/base/ui/theme.tres" id="1_48w26"]
+[ext_resource type="Script" uid="uid://c5ikr5j4311h5" path="res://src/ui/common/buttons/toggle_visibility_btn.gd" id="2_rvggu"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_uitmj"]
+font_size = 24
+
+[sub_resource type="InputEventAction" id="InputEventAction_40j4j"]
+action = &"ui_close_dialog"
+
+[sub_resource type="InputEventAction" id="InputEventAction_vcy0i"]
+action = &"ui_cancel"
+
+[sub_resource type="Shortcut" id="Shortcut_5emsh"]
+events = [SubResource("InputEventAction_40j4j"), SubResource("InputEventAction_vcy0i")]
+
+[sub_resource type="LabelSettings" id="LabelSettings_nwtpe"]
+font_size = 20
+
+[node name="PreGameLobby" type="PanelContainer" unique_id=1925173346]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_48w26")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=2120651541]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="BoxContainer" type="BoxContainer" parent="MarginContainer" unique_id=1790416134]
+layout_mode = 2
+vertical = true
+
+[node name="Label" type="Label" parent="MarginContainer/BoxContainer" unique_id=1068045171]
+layout_mode = 2
+text = "LOBBY"
+label_settings = SubResource("LabelSettings_uitmj")
+horizontal_alignment = 1
+
+[node name="BackBtn" type="Button" parent="MarginContainer/BoxContainer/Label" unique_id=997016473 node_paths=PackedStringArray("target")]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -15.5
+offset_right = 50.0
+offset_bottom = 15.5
+grow_vertical = 2
+shortcut = SubResource("Shortcut_5emsh")
+text = "BACK"
+script = ExtResource("2_rvggu")
+target = NodePath("../../../..")
+
+[node name="BoxContainer2" type="BoxContainer" parent="MarginContainer/BoxContainer" unique_id=1011978184]
+layout_mode = 2
+
+[node name="Column1" type="BoxContainer" parent="MarginContainer/BoxContainer/BoxContainer2" unique_id=534266454]
+layout_mode = 2
+vertical = true
+
+[node name="PlayerList" type="VBoxContainer" parent="MarginContainer/BoxContainer/BoxContainer2/Column1" unique_id=637462685]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/BoxContainer/BoxContainer2/Column1/PlayerList" unique_id=1655325353]
+layout_mode = 2
+text = "Players"
+label_settings = SubResource("LabelSettings_nwtpe")
+
+[node name="Players" type="ScrollContainer" parent="MarginContainer/BoxContainer/BoxContainer2/Column1/PlayerList" unique_id=2030091802]
+custom_minimum_size = Vector2(240, 120)
+layout_mode = 2
+
+[node name="Label2" type="Label" parent="MarginContainer/BoxContainer/BoxContainer2/Column1/PlayerList/Players" unique_id=46833310]
+layout_mode = 2
+text = "TODO Row Template"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/BoxContainer/BoxContainer2/Column1" unique_id=1697034945]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/BoxContainer/BoxContainer2/Column1/VBoxContainer" unique_id=1872126712]
+layout_mode = 2
+text = "Settings (TOBO TABS)"
+label_settings = SubResource("LabelSettings_nwtpe")
+
+[node name="Ready" type="Label" parent="MarginContainer/BoxContainer/BoxContainer2/Column1" unique_id=415711760]
+layout_mode = 2
+text = "READY / START"
+label_settings = SubResource("LabelSettings_nwtpe")
+
+[node name="Column2" type="BoxContainer" parent="MarginContainer/BoxContainer/BoxContainer2" unique_id=1743481915]
+layout_mode = 2
+vertical = true
+
+[node name="Label" type="Label" parent="MarginContainer/BoxContainer/BoxContainer2/Column2" unique_id=1344893325]
+layout_mode = 2
+text = "Level Select"
+
+[node name="Label2" type="Label" parent="MarginContainer/BoxContainer/BoxContainer2/Column2" unique_id=1901311219]
+layout_mode = 2
