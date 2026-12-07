@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://2x8i2f4boblq" path="res://src/ui/menus/main.gd" id="1_csvuu"]
 [ext_resource type="Theme" uid="uid://dtrm3c3qvpckr" path="res://content/base/ui/theme.tres" id="2_l3u6v"]
-[ext_resource type="Script" uid="uid://bqr5r210mrghq" path="res://src/ui/join_host_buttons/host_steam_btn.gd" id="2_ltlti"]
+[ext_resource type="Script" uid="uid://bqr5r210mrghq" path="res://src/ui/join_host_buttons/btn_host_steam.gd" id="2_ltlti"]
 [ext_resource type="Script" uid="uid://cribs4tpca7u7" path="res://src/ui/join_host_buttons/btn_join_steam.gd" id="3_l3u6v"]
 [ext_resource type="Script" uid="uid://betn2wl3eiyv" path="res://src/ui/join_host_buttons/btn_host_enet.gd" id="4_hcfgv"]
 [ext_resource type="Script" uid="uid://dvlkl8l8c5dsp" path="res://src/ui/join_host_buttons/btn_join_enet.gd" id="5_rs8ex"]
