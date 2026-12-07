@@ -2,6 +2,7 @@
 
 [ext_resource type="Theme" uid="uid://dtrm3c3qvpckr" path="res://content/base/ui/theme.tres" id="1_48w26"]
 [ext_resource type="Script" uid="uid://c5ikr5j4311h5" path="res://src/ui/common/buttons/toggle_visibility_btn.gd" id="2_rvggu"]
+[ext_resource type="Script" uid="uid://bqr5r210mrghq" path="res://src/ui/join_host_buttons/btn_host_steam.gd" id="3_rvggu"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_uitmj"]
 font_size = 24
@@ -18,7 +19,30 @@ events = [SubResource("InputEventAction_40j4j"), SubResource("InputEventAction_v
 [sub_resource type="LabelSettings" id="LabelSettings_nwtpe"]
 font_size = 20
 
-[node name="PreGameLobby" type="PanelContainer" unique_id=1925173346]
+[sub_resource type="LabelSettings" id="LabelSettings_rvggu"]
+font_size = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5emsh"]
+bg_color = Color(0.13464913, 0.1346491, 0.1346491, 0)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+expand_margin_left = 2.0
+expand_margin_right = 2.0
+
+[node name="PreGameLobby" type="Control" unique_id=517406379]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_48w26")
+
+[node name="Lobby" type="PanelContainer" parent="." unique_id=1925173346]
+visible = false
+layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -28,24 +52,25 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_48w26")
 
-[node name="MarginContainer" type="MarginContainer" parent="." unique_id=2120651541]
+[node name="MarginContainer" type="MarginContainer" parent="Lobby" unique_id=2120651541]
 layout_mode = 2
 theme_override_constants/margin_left = 16
 theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 16
 
-[node name="BoxContainer" type="BoxContainer" parent="MarginContainer" unique_id=1790416134]
+[node name="BoxContainer" type="BoxContainer" parent="Lobby/MarginContainer" unique_id=1790416134]
 layout_mode = 2
+theme_override_constants/separation = 8
 vertical = true
 
-[node name="Label" type="Label" parent="MarginContainer/BoxContainer" unique_id=1068045171]
+[node name="Label" type="Label" parent="Lobby/MarginContainer/BoxContainer" unique_id=1068045171]
 layout_mode = 2
 text = "LOBBY"
 label_settings = SubResource("LabelSettings_uitmj")
 horizontal_alignment = 1
 
-[node name="BackBtn" type="Button" parent="MarginContainer/BoxContainer/Label" unique_id=997016473 node_paths=PackedStringArray("target")]
+[node name="BackBtn" type="Button" parent="Lobby/MarginContainer/BoxContainer/Label" unique_id=997016473 node_paths=PackedStringArray("target")]
 layout_mode = 1
 anchors_preset = 4
 anchor_top = 0.5
@@ -56,52 +81,252 @@ offset_bottom = 15.5
 grow_vertical = 2
 shortcut = SubResource("Shortcut_5emsh")
 text = "BACK"
+flat = true
 script = ExtResource("2_rvggu")
 target = NodePath("../../../..")
 
-[node name="BoxContainer2" type="BoxContainer" parent="MarginContainer/BoxContainer" unique_id=1011978184]
+[node name="BoxContainer2" type="BoxContainer" parent="Lobby/MarginContainer/BoxContainer" unique_id=1011978184]
 layout_mode = 2
 
-[node name="Column1" type="BoxContainer" parent="MarginContainer/BoxContainer/BoxContainer2" unique_id=534266454]
+[node name="Column1" type="BoxContainer" parent="Lobby/MarginContainer/BoxContainer/BoxContainer2" unique_id=534266454]
 layout_mode = 2
 vertical = true
 
-[node name="PlayerList" type="VBoxContainer" parent="MarginContainer/BoxContainer/BoxContainer2/Column1" unique_id=637462685]
+[node name="Multiplayer Settings" type="VBoxContainer" parent="Lobby/MarginContainer/BoxContainer/BoxContainer2/Column1" unique_id=1697034945]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="MarginContainer/BoxContainer/BoxContainer2/Column1/PlayerList" unique_id=1655325353]
+[node name="HBoxContainer" type="HBoxContainer" parent="Lobby/MarginContainer/BoxContainer/BoxContainer2/Column1/Multiplayer Settings" unique_id=1415647930]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Lobby/MarginContainer/BoxContainer/BoxContainer2/Column1/Multiplayer Settings/HBoxContainer" unique_id=1872126712]
+layout_mode = 2
+text = "Multiplayer"
+label_settings = SubResource("LabelSettings_nwtpe")
+
+[node name="Label2" type="Label" parent="Lobby/MarginContainer/BoxContainer/BoxContainer2/Column1/Multiplayer Settings/HBoxContainer" unique_id=1171650638]
+layout_mode = 2
+text = "- Offline"
+label_settings = SubResource("LabelSettings_rvggu")
+
+[node name="Mode" type="HBoxContainer" parent="Lobby/MarginContainer/BoxContainer/BoxContainer2/Column1/Multiplayer Settings" unique_id=1429593419]
+visible = false
+layout_mode = 2
+
+[node name="Label2" type="Label" parent="Lobby/MarginContainer/BoxContainer/BoxContainer2/Column1/Multiplayer Settings/Mode" unique_id=476582362]
+layout_mode = 2
+text = "Mode: "
+
+[node name="ModeButton" type="OptionButton" parent="Lobby/MarginContainer/BoxContainer/BoxContainer2/Column1/Multiplayer Settings/Mode" unique_id=1437779129]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "The type of lobby.
+
+DISABLED - No Multiplayer. Duh.
+STEAM - Launches a steam-based lobby. Requires that you are logged-in to steam.
+ENET - Launches an Enet lobby"
+selected = 0
+item_count = 3
+popup/item_0/text = "DISABLED"
+popup/item_0/id = 0
+popup/item_1/text = "STEAM"
+popup/item_1/id = 1
+popup/item_2/text = "ENET"
+popup/item_2/id = 2
+
+[node name="Status" type="HBoxContainer" parent="Lobby/MarginContainer/BoxContainer/BoxContainer2/Column1/Multiplayer Settings" unique_id=2046789498]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Lobby/MarginContainer/BoxContainer/BoxContainer2/Column1/Multiplayer Settings/Status" unique_id=702179438]
+visible = false
+layout_mode = 2
+text = "Offline - "
+
+[node name="PanelContainer" type="PanelContainer" parent="Lobby/MarginContainer/BoxContainer/BoxContainer2/Column1/Multiplayer Settings/Status" unique_id=1519898715]
+visible = false
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_5emsh")
+
+[node name="Status" type="Label" parent="Lobby/MarginContainer/BoxContainer/BoxContainer2/Column1/Multiplayer Settings/Status/PanelContainer" unique_id=935629271]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Offline"
+
+[node name="HostBtn" type="Button" parent="Lobby/MarginContainer/BoxContainer/BoxContainer2/Column1/Multiplayer Settings/Status" unique_id=711086885]
+unique_name_in_owner = true
+layout_mode = 2
+text = "HOST LOBBY"
+
+[node name="Empty" type="Label" parent="Lobby/MarginContainer/BoxContainer/BoxContainer2/Column1/Multiplayer Settings/Status" unique_id=652187052]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="PlayerList" type="VBoxContainer" parent="Lobby/MarginContainer/BoxContainer/BoxContainer2/Column1" unique_id=637462685]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Lobby/MarginContainer/BoxContainer/BoxContainer2/Column1/PlayerList" unique_id=1655325353]
+visible = false
 layout_mode = 2
 text = "Players"
 label_settings = SubResource("LabelSettings_nwtpe")
 
-[node name="Players" type="ScrollContainer" parent="MarginContainer/BoxContainer/BoxContainer2/Column1/PlayerList" unique_id=2030091802]
+[node name="Players" type="ScrollContainer" parent="Lobby/MarginContainer/BoxContainer/BoxContainer2/Column1/PlayerList" unique_id=2030091802]
 custom_minimum_size = Vector2(240, 120)
 layout_mode = 2
 
-[node name="Label2" type="Label" parent="MarginContainer/BoxContainer/BoxContainer2/Column1/PlayerList/Players" unique_id=46833310]
+[node name="Label2" type="Label" parent="Lobby/MarginContainer/BoxContainer/BoxContainer2/Column1/PlayerList/Players" unique_id=46833310]
 layout_mode = 2
-text = "TODO Row Template"
+text = "TODO Player Row Template"
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/BoxContainer/BoxContainer2/Column1" unique_id=1697034945]
-layout_mode = 2
-
-[node name="Label" type="Label" parent="MarginContainer/BoxContainer/BoxContainer2/Column1/VBoxContainer" unique_id=1872126712]
-layout_mode = 2
-text = "Settings (TOBO TABS)"
-label_settings = SubResource("LabelSettings_nwtpe")
-
-[node name="Ready" type="Label" parent="MarginContainer/BoxContainer/BoxContainer2/Column1" unique_id=415711760]
+[node name="Ready" type="Label" parent="Lobby/MarginContainer/BoxContainer/BoxContainer2/Column1" unique_id=415711760]
 layout_mode = 2
 text = "READY / START"
 label_settings = SubResource("LabelSettings_nwtpe")
 
-[node name="Column2" type="BoxContainer" parent="MarginContainer/BoxContainer/BoxContainer2" unique_id=1743481915]
+[node name="Column2" type="BoxContainer" parent="Lobby/MarginContainer/BoxContainer/BoxContainer2" unique_id=1743481915]
 layout_mode = 2
 vertical = true
 
-[node name="Label" type="Label" parent="MarginContainer/BoxContainer/BoxContainer2/Column2" unique_id=1344893325]
+[node name="Label" type="Label" parent="Lobby/MarginContainer/BoxContainer/BoxContainer2/Column2" unique_id=1344893325]
 layout_mode = 2
-text = "Level Select"
+text = "TODO Level Select"
 
-[node name="Label2" type="Label" parent="MarginContainer/BoxContainer/BoxContainer2/Column2" unique_id=1901311219]
+[node name="Label2" type="Label" parent="Lobby/MarginContainer/BoxContainer/BoxContainer2/Column2" unique_id=1901311219]
 layout_mode = 2
+text = "TODO Level Settings"
+
+[node name="HostDialogue" type="PanelContainer" parent="." unique_id=1479366616]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -60.5
+offset_top = -21.5
+offset_right = 60.5
+offset_bottom = 21.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="HostDialogue" unique_id=259789651]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="TabContainer" type="TabContainer" parent="HostDialogue/MarginContainer" unique_id=1884967033]
+layout_mode = 2
+current_tab = 0
+clip_tabs = false
+use_hidden_tabs_for_min_size = true
+
+[node name="Steam" type="PanelContainer" parent="HostDialogue/MarginContainer/TabContainer" unique_id=1132548793]
+layout_mode = 2
+metadata/_tab_index = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="HostDialogue/MarginContainer/TabContainer/Steam" unique_id=1223534991]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HostDialogue/MarginContainer/TabContainer/Steam/MarginContainer" unique_id=1976174776]
+layout_mode = 2
+
+[node name="JoinMode" type="HBoxContainer" parent="HostDialogue/MarginContainer/TabContainer/Steam/MarginContainer/VBoxContainer" unique_id=289044268]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="HostDialogue/MarginContainer/TabContainer/Steam/MarginContainer/VBoxContainer/JoinMode" unique_id=63737980]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Join mode "
+
+[node name="Empty" type="Label" parent="HostDialogue/MarginContainer/TabContainer/Steam/MarginContainer/VBoxContainer/JoinMode" unique_id=38715698]
+layout_mode = 2
+
+[node name="JoinModeOptionButton" type="OptionButton" parent="HostDialogue/MarginContainer/TabContainer/Steam/MarginContainer/VBoxContainer/JoinMode" unique_id=1140925723]
+unique_name_in_owner = true
+layout_mode = 2
+disabled = true
+flat = true
+alignment = 2
+selected = 3
+item_count = 4
+popup/item_0/text = "Public"
+popup/item_0/id = 0
+popup/item_1/text = "Friends of Friends"
+popup/item_1/id = 1
+popup/item_2/text = "Friends Only"
+popup/item_2/id = 2
+popup/item_3/text = "Invite Only"
+popup/item_3/id = 3
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="HostDialogue/MarginContainer/TabContainer/Steam/MarginContainer/VBoxContainer" unique_id=1183212040]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="HostDialogue/MarginContainer/TabContainer/Steam/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1924362627]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Require Password "
+
+[node name="RequirePasswordCheckButton" type="CheckBox" parent="HostDialogue/MarginContainer/TabContainer/Steam/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=518016426]
+unique_name_in_owner = true
+layout_mode = 2
+disabled = true
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="HostDialogue/MarginContainer/TabContainer/Steam/MarginContainer/VBoxContainer" unique_id=273194927]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="HostDialogue/MarginContainer/TabContainer/Steam/MarginContainer/VBoxContainer/HBoxContainer3" unique_id=1913525724]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Password"
+
+[node name="PasswordLineEdit" type="LineEdit" parent="HostDialogue/MarginContainer/TabContainer/Steam/MarginContainer/VBoxContainer/HBoxContainer3" unique_id=1093063117]
+unique_name_in_owner = true
+layout_mode = 2
+editable = false
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HostDialogue/MarginContainer/TabContainer/Steam/MarginContainer/VBoxContainer" unique_id=1597854883]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="HostDialogue/MarginContainer/TabContainer/Steam/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1315512863]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Max Players"
+
+[node name="MaxPlayersLineEdit" type="LineEdit" parent="HostDialogue/MarginContainer/TabContainer/Steam/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1319941978]
+unique_name_in_owner = true
+layout_mode = 2
+text = "16"
+placeholder_text = "16"
+editable = false
+
+[node name="HBoxContainer4" type="HBoxContainer" parent="HostDialogue/MarginContainer/TabContainer/Steam/MarginContainer/VBoxContainer" unique_id=1741716078]
+layout_mode = 2
+alignment = 2
+
+[node name="CancelBtn" type="Button" parent="HostDialogue/MarginContainer/TabContainer/Steam/MarginContainer/VBoxContainer/HBoxContainer4" unique_id=469829083]
+layout_mode = 2
+text = "CANCEL"
+
+[node name="Label" type="Label" parent="HostDialogue/MarginContainer/TabContainer/Steam/MarginContainer/VBoxContainer/HBoxContainer4" unique_id=1511279061]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ErrorIcon" type="TextureRect" parent="HostDialogue/MarginContainer/TabContainer/Steam/MarginContainer/VBoxContainer/HBoxContainer4" unique_id=1104832202]
+visible = false
+layout_mode = 2
+
+[node name="SteamHostBtn" type="Button" parent="HostDialogue/MarginContainer/TabContainer/Steam/MarginContainer/VBoxContainer/HBoxContainer4" unique_id=317426548 node_paths=PackedStringArray("error_icon", "join_mode_options", "require_password_check_button", "password_line_edit", "max_players_line_edit")]
+layout_mode = 2
+text = "HOST"
+script = ExtResource("3_rvggu")
+error_icon = NodePath("../ErrorIcon")
+join_mode_options = NodePath("../../JoinMode/JoinModeOptionButton")
+require_password_check_button = NodePath("../../HBoxContainer2/RequirePasswordCheckButton")
+password_line_edit = NodePath("../../HBoxContainer3/PasswordLineEdit")
+max_players_line_edit = NodePath("../../HBoxContainer/MaxPlayersLineEdit")
+
+[node name="Enet" type="PanelContainer" parent="HostDialogue/MarginContainer/TabContainer" unique_id=220914273]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 1
