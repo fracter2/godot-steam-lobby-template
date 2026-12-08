@@ -9,7 +9,6 @@ TODO ADD LICENSE
 TODO SEPARATE GOALS LIST FROM README
 
 TODO CLARIFY PROJECT STRUCTURE
-- src/ folder is redundant? Move to addons or content, or another clarified folder.
 
 ### Multiplayer Lobby Goals
 
@@ -55,8 +54,8 @@ TODO CLARIFY PROJECT STRUCTURE
 
 ### Convenience Goals
 
-##### Menus
-- [ ] Add a simple escape-menu implementation
+##### Overall Polish
+- [ ] Make levels be load-able through editor by setting lobby to a "dummy" variant straight away (LobbyConnecter Node)
 
 ##### Lauch Command Parser
 - [X] Make a dedicated autoload
