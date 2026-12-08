@@ -6,15 +6,28 @@ extends Button
 		target = val
 		update_configuration_warnings()
 
+@export var hide_if_targeting_scene_root: bool = true:
+	set(val):
+		hide_if_targeting_scene_root = val
+		_hide_if_targeting_root()
+
 
 func _ready() -> void:
 	# NOTE is OK even in editor!
 	pressed.connect(toggle_vis)
-
+	_hide_if_targeting_root()
+	
 
 func toggle_vis() -> void:
 	if target:
 		target.visible = not target.visible
+
+
+func _hide_if_targeting_root() -> void:
+	if target and target == get_tree().current_scene:
+		hide()
+	else: 
+		show()
 
 
 #
