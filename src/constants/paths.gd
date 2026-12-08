@@ -17,3 +17,5 @@ const SCRIPT_PATHS := "uid://ce1320xe8c15j"
 const SCRIPT_GROUPS := "uid://41h7iav6a82f"
 const SCRIPT_LAYERS := "uid://b4rrddvkehugu"
 const SCRIPT_META := "uid://cha1ihytbh3kd"
+
+const PRE_GAME_LOBBY := "uid://dqma5v7k83rc2"

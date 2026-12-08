@@ -1,12 +1,11 @@
 [gd_scene format=3 uid="uid://bp3lhs80g85ky"]
 
-[ext_resource type="Script" uid="uid://2x8i2f4boblq" path="res://src/ui/menus/main.gd" id="1_csvuu"]
 [ext_resource type="Theme" uid="uid://dtrm3c3qvpckr" path="res://content/base/ui/theme.tres" id="2_l3u6v"]
+[ext_resource type="Script" uid="uid://gus3lbkwe6wl" path="res://src/ui/common/buttons/load_scene_btn.gd" id="5_csvuu"]
 [ext_resource type="Script" uid="uid://vv32jnu32d2q" path="res://src/ui/debug/steam_info_labels.gd" id="7_l2tv4"]
+[ext_resource type="Script" uid="uid://cmyn72nfgv3mg" path="res://addons/multiplayerlobby/util/go_to_scene_on_connect.gd" id="8_ltlti"]
 [ext_resource type="PackedScene" uid="uid://cdiyi5xiwls43" path="res://src/ui/menus/join_online_menu.tscn" id="9_l3u6v"]
 [ext_resource type="Script" uid="uid://dex73t6e26i55" path="res://src/ui/common/exclusive_visibility_controller.gd" id="10_hcfgv"]
-[ext_resource type="Script" uid="uid://c5ikr5j4311h5" path="res://src/ui/common/buttons/toggle_visibility_btn.gd" id="10_yycut"]
-[ext_resource type="PackedScene" uid="uid://dqma5v7k83rc2" path="res://src/ui/menus/pre_game_lobby.tscn" id="11_rs8ex"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_r8t3m"]
 font_size = 40
@@ -15,7 +14,6 @@ font_size = 40
 bg_color = Color(0.096811466, 0.09681145, 0.09681145, 0)
 
 [node name="Main" type="Node2D" unique_id=1188752306]
-script = ExtResource("1_csvuu")
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=1923950707]
 
@@ -147,15 +145,15 @@ visible = false
 layout_mode = 2
 theme_override_constants/separation = 4
 
-[node name="NewGameBtn" type="Button" parent="UI/ExclusiveVisibilityController/MainMenuButtons/MarginContainer/Columns/PlayMenu" unique_id=593722772 node_paths=PackedStringArray("target")]
+[node name="NewGameBtn" type="Button" parent="UI/ExclusiveVisibilityController/MainMenuButtons/MarginContainer/Columns/PlayMenu" unique_id=593722772]
 unique_name_in_owner = true
 layout_mode = 2
 theme = ExtResource("2_l3u6v")
 theme_type_variation = &"MainMenuButton"
 text = "NEW GAME"
 alignment = 0
-script = ExtResource("10_yycut")
-target = NodePath("../../../../../PreGameLobby")
+script = ExtResource("5_csvuu")
+scene = "uid://dqma5v7k83rc2"
 
 [node name="LoadSaveBtn" type="Button" parent="UI/ExclusiveVisibilityController/MainMenuButtons/MarginContainer/Columns/PlayMenu" unique_id=176550720]
 unique_name_in_owner = true
@@ -186,9 +184,8 @@ offset_top = -126.5
 offset_right = 254.0
 offset_bottom = 126.5
 
-[node name="PreGameLobby" parent="UI/ExclusiveVisibilityController" unique_id=517406379 instance=ExtResource("11_rs8ex")]
-visible = false
-layout_mode = 1
+[node name="LobbyQuickStarter" type="Node" parent="." unique_id=1117825408]
+script = ExtResource("8_ltlti")
 
 [connection signal="pressed" from="UI/ExclusiveVisibilityController/MainMenuButtons/MarginContainer/Columns/MainButtons/PlayBtn" to="UI/ExclusiveVisibilityController/MainMenuButtons/MarginContainer/Columns/PlayMenu" method="show"]
 [connection signal="pressed" from="UI/ExclusiveVisibilityController/MainMenuButtons/MarginContainer/Columns/PlayMenu/JoinOnlineBtn" to="UI/ExclusiveVisibilityController/MainMenuButtons/MarginContainer/Columns/PlayMenu" method="hide"]
