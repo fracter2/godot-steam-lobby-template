@@ -1,0 +1,94 @@
+[gd_scene format=3 uid="uid://bfoorurbira0q"]
+
+[ext_resource type="Theme" uid="uid://dtrm3c3qvpckr" path="res://content/base/ui/theme.tres" id="1_ikjnk"]
+[ext_resource type="Script" uid="uid://b17wv8mt5lh3s" path="res://src/ui/menus/scripts/pause_menu.gd" id="2_a47lt"]
+[ext_resource type="Script" uid="uid://gus3lbkwe6wl" path="res://src/ui/common/buttons/load_scene_btn.gd" id="3_onja0"]
+[ext_resource type="PackedScene" uid="uid://ddy5a4k3qk626" path="res://src/ui/menus/settings_menu.tscn" id="4_a47lt"]
+[ext_resource type="Script" uid="uid://c5ikr5j4311h5" path="res://src/ui/common/buttons/toggle_visibility_btn.gd" id="4_b38vx"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_ikjnk"]
+font_size = 25
+
+[sub_resource type="InputEventAction" id="InputEventAction_b38vx"]
+action = &"ui_cancel"
+
+[sub_resource type="InputEventAction" id="InputEventAction_a47lt"]
+action = &"ui_menu"
+
+[sub_resource type="Shortcut" id="Shortcut_onja0"]
+events = [SubResource("InputEventAction_b38vx"), SubResource("InputEventAction_a47lt")]
+
+[node name="PauseMenu" type="Panel" unique_id=978825378]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_ikjnk")
+theme_type_variation = &"MenuOverlayBackgroundPanel"
+script = ExtResource("2_a47lt")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1871708408]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -95.5
+offset_top = -102.0
+offset_right = 95.5
+offset_bottom = 102.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer" unique_id=1093444306]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="BoxContainer" type="BoxContainer" parent="PanelContainer/MarginContainer" unique_id=1998718125]
+layout_mode = 2
+vertical = true
+
+[node name="Label" type="Label" parent="PanelContainer/MarginContainer/BoxContainer" unique_id=364342354]
+layout_mode = 2
+text = "This Is Pause Menu"
+label_settings = SubResource("LabelSettings_ikjnk")
+horizontal_alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/MarginContainer/BoxContainer" unique_id=364901397]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer/BoxContainer/MarginContainer" unique_id=1625557470]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="ResumeBtn" type="Button" parent="PanelContainer/MarginContainer/BoxContainer/MarginContainer/VBoxContainer" unique_id=1436011406 node_paths=PackedStringArray("target")]
+layout_mode = 2
+shortcut = SubResource("Shortcut_onja0")
+text = "RESUME"
+script = ExtResource("4_b38vx")
+target = NodePath("../../../../../..")
+
+[node name="SettingsBtn" type="Button" parent="PanelContainer/MarginContainer/BoxContainer/MarginContainer/VBoxContainer" unique_id=578306287 node_paths=PackedStringArray("target")]
+layout_mode = 2
+text = "SETTINGS"
+script = ExtResource("4_b38vx")
+target = NodePath("../../../../../../SettingsMenu")
+
+[node name="MainMenuBtn" type="Button" parent="PanelContainer/MarginContainer/BoxContainer/MarginContainer/VBoxContainer" unique_id=1738725673]
+layout_mode = 2
+text = "MAIN MENU"
+script = ExtResource("3_onja0")
+scene = "uid://bp3lhs80g85ky"
+
+[node name="SettingsMenu" parent="." unique_id=1180850297 instance=ExtResource("4_a47lt")]
+visible = false
+layout_mode = 1
