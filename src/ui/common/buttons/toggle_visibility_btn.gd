@@ -11,6 +11,8 @@ extends Button
 		hide_if_targeting_scene_root = val
 		_hide_if_targeting_root()
 
+## TODO ADD OPTION TO SET DISABLED INSTEAD OF HIDING, AND ALSO OPTION FOR LOADING SCENE
+## enum for actions
 
 func _ready() -> void:
 	# NOTE is OK even in editor!
