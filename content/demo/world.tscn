@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://dx0gencnp27xs"]
 
 [ext_resource type="Script" uid="uid://ho3n3j0rxror" path="res://addons/multiplayerlobby/util/lobby_connecter.gd" id="1_nukgi"]
+[ext_resource type="PackedScene" uid="uid://bfoorurbira0q" path="res://src/ui/menus/pause_menu.tscn" id="2_nukgi"]
 [ext_resource type="Script" uid="uid://vv32jnu32d2q" path="res://src/ui/debug/steam_info_labels.gd" id="2_q2g3w"]
-[ext_resource type="Script" uid="uid://cbaivxnsabs1o" path="res://src/ui/menus/pause_menu.gd" id="3_x7w7x"]
 [ext_resource type="PackedScene" uid="uid://7abbq726h0tk" path="res://src/ui/hud/lobby_player_list.tscn" id="4_kc4aq"]
 [ext_resource type="Script" uid="uid://daskj7jw23i43" path="res://addons/multiplayerspawnmanagers/spawn_managers/client_spawn_manager.gd" id="5_8bjl0"]
 [ext_resource type="Script" uid="uid://bg3gwjih1xa22" path="res://content/base/player/scritps/player_character_spawner.gd" id="6_q2g3w"]
@@ -28,6 +28,9 @@ metadata/_custom_type_script = "uid://ho3n3j0rxror"
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=985557010]
 
+[node name="PauseMenu" parent="UI" unique_id=978825378 instance=ExtResource("2_nukgi")]
+visible = false
+
 [node name="SteamInfoLabels" type="Control" parent="UI" unique_id=606099903 node_paths=PackedStringArray("steam_status")]
 layout_mode = 3
 anchors_preset = 0
@@ -47,30 +50,6 @@ offset_right = 40.0
 offset_bottom = 23.0
 text = "SteamStatus"
 metadata/_edit_use_anchors_ = true
-
-[node name="PauseMenu" type="Panel" parent="UI" unique_id=2121752904]
-visible = false
-offset_left = 474.0
-offset_top = 215.0
-offset_right = 676.0
-offset_bottom = 389.0
-script = ExtResource("3_x7w7x")
-
-[node name="Label" type="Label" parent="UI/PauseMenu" unique_id=1401722570]
-layout_mode = 0
-offset_left = 25.0
-offset_top = 32.0
-offset_right = 173.0
-offset_bottom = 55.0
-text = "This is pause menu"
-
-[node name="Button" type="Button" parent="UI/PauseMenu" unique_id=1782764855]
-layout_mode = 0
-offset_left = 16.0
-offset_top = 120.0
-offset_right = 178.0
-offset_bottom = 151.0
-text = "Exit to Main menu"
 
 [node name="PlayerList" parent="UI" unique_id=1639136409 instance=ExtResource("4_kc4aq")]
 

@@ -3,6 +3,7 @@
 [ext_resource type="Theme" uid="uid://dtrm3c3qvpckr" path="res://content/base/ui/theme.tres" id="1_48w26"]
 [ext_resource type="Script" uid="uid://c5ikr5j4311h5" path="res://src/ui/common/buttons/toggle_visibility_btn.gd" id="2_rvggu"]
 [ext_resource type="Script" uid="uid://bqr5r210mrghq" path="res://src/ui/join_host_buttons/btn_host_steam.gd" id="3_rvggu"]
+[ext_resource type="PackedScene" uid="uid://bfoorurbira0q" path="res://src/ui/menus/pause_menu.tscn" id="4_5emsh"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_uitmj"]
 font_size = 24
@@ -158,6 +159,7 @@ layout_mode = 2
 text = "HOST LOBBY"
 script = ExtResource("2_rvggu")
 target = NodePath("../../../../../../../../HostDialogue")
+hide_if_targeting_scene_root = false
 
 [node name="Empty" type="Label" parent="Lobby/MarginContainer/BoxContainer/BoxContainer2/Column1/Multiplayer Settings/Status" unique_id=652187052]
 layout_mode = 2
@@ -322,6 +324,7 @@ layout_mode = 2
 text = "CANCEL"
 script = ExtResource("2_rvggu")
 target = NodePath("../../../../../../../..")
+hide_if_targeting_scene_root = false
 
 [node name="Label" type="Label" parent="HostDialogue/PanelContainer/MarginContainer/TabContainer/Steam/MarginContainer/VBoxContainer/HBoxContainer4" unique_id=1511279061]
 layout_mode = 2
@@ -345,3 +348,7 @@ max_players_line_edit = NodePath("../../HBoxContainer/MaxPlayersLineEdit")
 visible = false
 layout_mode = 2
 metadata/_tab_index = 1
+
+[node name="PauseMenu" parent="." unique_id=978825378 instance=ExtResource("4_5emsh")]
+visible = false
+layout_mode = 1

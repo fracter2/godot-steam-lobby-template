@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bc4rcgpxoxkq4"]
 
 [ext_resource type="Script" uid="uid://ho3n3j0rxror" path="res://addons/multiplayerlobby/util/lobby_connecter.gd" id="1_dd4v0"]
-[ext_resource type="Script" uid="uid://cbaivxnsabs1o" path="res://src/ui/menus/pause_menu.gd" id="2_blpdg"]
+[ext_resource type="PackedScene" uid="uid://bfoorurbira0q" path="res://src/ui/menus/pause_menu.tscn" id="1_kxq31"]
 [ext_resource type="PackedScene" uid="uid://7abbq726h0tk" path="res://src/ui/hud/lobby_player_list.tscn" id="3_ywaah"]
 [ext_resource type="Script" uid="uid://daskj7jw23i43" path="res://addons/multiplayerspawnmanagers/spawn_managers/client_spawn_manager.gd" id="4_kxq31"]
 [ext_resource type="Resource" uid="uid://bb2syr6eygato" path="res://content/base/spawnlist_client.tres" id="5_en6s8"]
@@ -155,29 +155,8 @@ sky_mode = 1
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=2136630871]
 
-[node name="PauseMenu" type="Panel" parent="UI" unique_id=1476931423]
+[node name="PauseMenu" parent="UI" unique_id=978825378 instance=ExtResource("1_kxq31")]
 visible = false
-offset_left = 474.0
-offset_top = 215.0
-offset_right = 676.0
-offset_bottom = 389.0
-script = ExtResource("2_blpdg")
-
-[node name="Label" type="Label" parent="UI/PauseMenu" unique_id=1882633976]
-layout_mode = 0
-offset_left = 25.0
-offset_top = 32.0
-offset_right = 173.0
-offset_bottom = 55.0
-text = "This is pause menu"
-
-[node name="Button" type="Button" parent="UI/PauseMenu" unique_id=1689765673]
-layout_mode = 0
-offset_left = 16.0
-offset_top = 120.0
-offset_right = 178.0
-offset_bottom = 151.0
-text = "Exit to Main menu"
 
 [node name="PlayerList" parent="UI" unique_id=1639136409 instance=ExtResource("3_ywaah")]
 
