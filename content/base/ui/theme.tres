@@ -11,6 +11,9 @@ bg_color = Color(0.20827892, 0.20827892, 0.2082789, 0.5764706)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_guhsp"]
 bg_color = Color(0.20827892, 0.20827892, 0.2082789, 0.5764706)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0pnaf"]
+bg_color = Color(0.21568628, 0.21568628, 0.21568628, 0.36078432)
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qxckc"]
 bg_color = Color(0.18717611, 0.18717617, 0.18717602, 1)
 corner_radius_top_left = 6
@@ -30,4 +33,6 @@ MarginContainer/constants/margin_bottom = 6
 MarginContainer/constants/margin_left = 6
 MarginContainer/constants/margin_right = 6
 MarginContainer/constants/margin_top = 6
+MenuOverlayBackgroundPanel/base_type = &"Panel"
+MenuOverlayBackgroundPanel/styles/panel = SubResource("StyleBoxFlat_0pnaf")
 PanelContainer/styles/panel = SubResource("StyleBoxFlat_qxckc")
