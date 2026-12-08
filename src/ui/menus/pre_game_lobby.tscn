@@ -83,7 +83,6 @@ offset_bottom = 15.5
 grow_vertical = 2
 shortcut = SubResource("Shortcut_5emsh")
 text = "BACK"
-flat = true
 script = ExtResource("2_rvggu")
 target = NodePath("../../../../..")
 
